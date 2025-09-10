@@ -1,0 +1,12 @@
+# db/query/sqlc.yaml
+version: "2"
+sql:
+  - name: sqlite
+    schema: "../schema.sql"
+    queries: "db.sql"
+    engine: "sqlite"
+    gen:
+      go:
+        package: "repository"
+        out: "../../internal/repository"
+
