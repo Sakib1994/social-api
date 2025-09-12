@@ -1,0 +1,33 @@
+package pages
+
+templ SendMessagePage() {
+	// @Layout("Send Message") {
+	<div class="max-w-md mx-auto">
+		<div class="card bg-base-100 shadow-xl">
+			<div class="card-body">
+				<h2 class="card-title">New Message</h2>
+				<form hx-post="/api/messages" hx-target="#result" hx-swap="innerHTML" class="space-y-4">
+					<div>
+						<label class="label">Your User ID</label>
+						<input type="number" name="sender_id" class="input input-bordered w-full" required/>
+					</div>
+					<div>
+						<label class="label">Recipient User ID</label>
+						<input type="number" name="recipient_id" class="input input-bordered w-full" required/>
+					</div>
+					<div>
+						<label class="label">Message</label>
+						<textarea name="content" class="textarea textarea-bordered w-full" required></textarea>
+					</div>
+					<div>
+						<label class="label">Media URL (optional)</label>
+						<input type="url" name="media_url" class="input input-bordered w-full"/>
+					</div>
+					<button type="submit" class="btn btn-accent w-full">Send</button>
+				</form>
+				<div id="result" class="mt-4"></div>
+			</div>
+		</div>
+	</div>
+	// }
+}

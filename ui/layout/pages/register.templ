@@ -1,0 +1,35 @@
+package pages
+
+templ RegisterPage() {
+	<div class="max-w-md mx-auto">
+		<div class="card bg-base-100 shadow-xl">
+			<div class="card-body">
+				<h2 class="card-title">Create Account</h2>
+				<form hx-post="/api/users" hx-target="#result" hx-swap="innerHTML" class="space-y-4">
+					<div>
+						<label class="label">Username</label>
+						<input type="text" name="username" class="input input-bordered w-full" required/>
+					</div>
+					<div>
+						<label class="label">Email</label>
+						<input type="email" name="email" class="input input-bordered w-full" required/>
+					</div>
+					<div>
+						<label class="label">Password</label>
+						<input type="password" name="password" class="input input-bordered w-full" required minlength="6"/>
+					</div>
+					<div>
+						<label class="label">Full Name</label>
+						<input type="text" name="full_name" class="input input-bordered w-full"/>
+					</div>
+					<div>
+						<label class="label">Bio</label>
+						<textarea name="bio" class="textarea textarea-bordered w-full"></textarea>
+					</div>
+					<button type="submit" class="btn btn-primary w-full">Register</button>
+				</form>
+				<div id="result" class="mt-4"></div>
+			</div>
+		</div>
+	</div>
+}

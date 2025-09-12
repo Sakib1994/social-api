@@ -23,7 +23,7 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/messages": {
+        "/api/v1/messages": {
             "post": {
                 "description": "Send a direct message to another user (creates conversation if needed)",
                 "consumes": [
@@ -75,7 +75,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/messages/conversation/{conversation_id}": {
+        "/api/v1/messages/conversation/{conversation_id}": {
             "get": {
                 "description": "Retrieve all messages in a conversation by conversation ID",
                 "produces": [
@@ -125,7 +125,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/posts": {
+        "/api/v1/posts": {
             "post": {
                 "description": "Create a post with content and optional media",
                 "consumes": [
@@ -177,7 +177,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/posts/user/{user_id}": {
+        "/api/v1/posts/user/{user_id}": {
             "get": {
                 "description": "Retrieve all posts created by a specific user",
                 "produces": [
@@ -227,7 +227,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/users": {
+        "/api/v1/users": {
             "post": {
                 "description": "Create a new user with username, email, and password",
                 "consumes": [
@@ -279,7 +279,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/users/{id}": {
+        "/api/v1/users/{id}": {
             "get": {
                 "description": "Get user details by user ID",
                 "produces": [

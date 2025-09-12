@@ -7,6 +7,12 @@ type SendMessageRequest struct {
 	Content     string `json:"content" binding:"required"`
 	MediaURL    string `json:"media_url"`
 }
+type SendMessageRequestForm struct {
+	SenderID    int64  `form:"sender_id" binding:"required"`
+	RecipientID int64  `form:"recipient_id" binding:"required"`
+	Content     string `form:"content" binding:"required"`
+	MediaURL    string `form:"media_url"`
+}
 
 type MessageResponse struct {
 	MessageID      int64  `json:"message_id"`

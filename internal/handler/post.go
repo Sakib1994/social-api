@@ -28,7 +28,7 @@ func NewPostHandler(queries *repository.Queries) *PostHandler {
 // @Success 201 {object} model.PostResponse
 // @Failure 400 {object} map[string]string
 // @Failure 500 {object} map[string]string
-// @Router /posts [post]
+// @Router /api/v1/posts [post]
 func (h *PostHandler) CreatePost(c *gin.Context) {
 	var req model.CreatePostRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -69,7 +69,7 @@ func (h *PostHandler) CreatePost(c *gin.Context) {
 // @Success 200 {array} model.PostResponse
 // @Failure 400 {object} map[string]string
 // @Failure 500 {object} map[string]string
-// @Router /posts/user/{user_id} [get]
+// @Router /api/v1/posts/user/{user_id} [get]
 func (h *PostHandler) GetPostsByUser(c *gin.Context) {
 	userID, err := getUserIDFromParam(c)
 	if err != nil {

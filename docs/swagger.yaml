@@ -128,7 +128,7 @@ info:
   title: Social Media API
   version: "1.0"
 paths:
-  /messages:
+  /api/v1/messages:
     post:
       consumes:
       - application/json
@@ -163,7 +163,7 @@ paths:
       summary: Send a message
       tags:
       - Messages
-  /messages/conversation/{conversation_id}:
+  /api/v1/messages/conversation/{conversation_id}:
     get:
       description: Retrieve all messages in a conversation by conversation ID
       parameters:
@@ -196,7 +196,7 @@ paths:
       summary: Get conversation messages
       tags:
       - Messages
-  /posts:
+  /api/v1/posts:
     post:
       consumes:
       - application/json
@@ -230,7 +230,7 @@ paths:
       summary: Create a new post
       tags:
       - Posts
-  /posts/user/{user_id}:
+  /api/v1/posts/user/{user_id}:
     get:
       description: Retrieve all posts created by a specific user
       parameters:
@@ -263,7 +263,7 @@ paths:
       summary: Get posts by user
       tags:
       - Posts
-  /users:
+  /api/v1/users:
     post:
       consumes:
       - application/json
@@ -297,7 +297,7 @@ paths:
       summary: Create a new user
       tags:
       - Users
-  /users/{id}:
+  /api/v1/users/{id}:
     get:
       description: Get user details by user ID
       parameters:

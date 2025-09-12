@@ -27,7 +27,7 @@ func NewMessageHandler(queries *repository.Queries) *MessageHandler {
 // @Success 201 {object} model.MessageResponse
 // @Failure 400 {object} map[string]string
 // @Failure 500 {object} map[string]string
-// @Router /messages [post]
+// @Router /api/v1/messages [post]
 func (h *MessageHandler) SendMessage(c *gin.Context) {
 	var req model.SendMessageRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -88,7 +88,7 @@ func (h *MessageHandler) SendMessage(c *gin.Context) {
 // @Success 200 {array} model.MessageResponse
 // @Failure 400 {object} map[string]string
 // @Failure 500 {object} map[string]string
-// @Router /messages/conversation/{conversation_id} [get]
+// @Router /api/v1/messages/conversation/{conversation_id} [get]
 func (h *MessageHandler) GetMessages(c *gin.Context) {
 	convoID, err := getConversationIDFromParam(c)
 	if err != nil {

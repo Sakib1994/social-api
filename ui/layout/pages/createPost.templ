@@ -1,0 +1,35 @@
+package pages
+
+templ CreatePostPage() {
+	// @Layout("Create Post") {
+		<div class="max-w-md mx-auto">
+			<div class="card bg-base-100 shadow-xl">
+				<div class="card-body">
+					<h2 class="card-title">New Post</h2>
+					<form hx-post="/api/posts" hx-target="#result" hx-swap="innerHTML" class="space-y-4">
+						<div>
+							<label class="label">User ID</label>
+							<input type="number" name="user_id" class="input input-bordered w-full" required />
+						</div>
+						<div>
+							<label class="label">Content</label>
+							<textarea name="content" class="textarea textarea-bordered w-full" required></textarea>
+						</div>
+						<div>
+							<label class="label">Media URL (optional)</label>
+							<input type="url" name="media_url" class="input input-bordered w-full" />
+						</div>
+						<div class="form-control">
+							<label class="label cursor-pointer">
+								<span class="label-text">Public Post</span>
+								<input type="checkbox" name="is_public" class="checkbox" checked />
+							</label>
+						</div>
+						<button type="submit" class="btn btn-secondary w-full">Post</button>
+					</form>
+					<div id="result" class="mt-4"></div>
+				</div>
+			</div>
+		</div>
+	// }
+}
